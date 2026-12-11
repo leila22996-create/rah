@@ -1,0 +1,582 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مزرعه بزرگ من 🌻</title>
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  font-family:Tahoma,sans-serif;
+  background:#d7f3bd;
+  color:#29472a;
+  text-align:center;
+}
+
+header {
+  background:linear-gradient(135deg,#267c38,#61b94d);
+  color:white;
+  padding:22px;
+}
+
+header h1 { margin:5px; }
+
+.stats {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:15px;
+}
+
+.stat {
+  background:white;
+  padding:13px;
+  border-radius:13px;
+  min-width:105px;
+  box-shadow:0 3px 8px #0002;
+}
+
+.panel {
+  background:white;
+  margin:15px auto;
+  padding:18px;
+  border-radius:16px;
+  max-width:650px;
+  width:94%;
+  box-shadow:0 3px 10px #0002;
+}
+
+button {
+  background:#39934b;
+  color:white;
+  border:none;
+  border-radius:10px;
+  padding:12px;
+  margin:5px;
+  cursor:pointer;
+  font-size:14px;
+  font-family:Tahoma;
+}
+
+button:hover {
+  background:#236c32;
+  transform:scale(1.03);
+}
+
+#farm {
+  display:grid;
+  grid-template-columns:repeat(4,75px);
+  justify-content:center;
+  gap:9px;
+  margin:20px auto;
+}
+
+.plot {
+  width:75px;
+  height:75px;
+  padding:3px;
+  background:#98643d;
+  border:3px solid #754525;
+  font-size:27px;
+}
+
+.plot small {
+  display:block;
+  font-size:10px;
+}
+
+.animal {
+  display:inline-block;
+  background:#f1f8e9;
+  padding:15px;
+  margin:6px;
+  border-radius:12px;
+  min-width:110px;
+}
+
+#message {
+  min-height:25px;
+  font-weight:bold;
+  color:#25823c;
+}
+
+.section-title {
+  color:#398b43;
+}
+
+footer {
+  padding:20px;
+  color:#52764a;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌻 مزرعه بزرگ من 🌻</h1>
+  <p>مزرعه‌ات را گسترش بده و کشاورز ثروتمندی شو!</p>
+</header>
+
+<div class="stats">
+  <div class="stat">💰 پول<br><b id="money">300</b></div>
+  <div class="stat">🌱 بذر<br><b id="seeds">10</b></div>
+  <div class="stat">🌾 گندم<br><b id="wheat">0</b></div>
+  <div class="stat">🥕 هویج<br><b id="carrot">0</b></div>
+  <div class="stat">🍅 گوجه<br><b id="tomato">0</b></div>
+</div>
+
+<div class="panel">
+  <h2 class="section-title">🚜 مزرعه من</h2>
+  <p>یک محصول انتخاب کن و در زمین بکار.</p>
+  <button onclick="chooseCrop('wheat')">🌾 گندم</button>
+  <button onclick="chooseCrop('carrot')">🥕 هویج</button>
+  <button onclick="chooseCrop('tomato')">🍅 گوجه</button>
+
+  <div id="farm"></div>
+  <p id="message">یک محصول انتخاب کن!</p>
+
+  <button onclick="selectAction('plant')">🌱 کاشت</button>
+  <button onclick="selectAction('water')">💧 آبیاری</button>
+  <button onclick="selectAction('harvest')">🧺 برداشت</button>
+</div>
+
+<div class="panel">
+  <h2 class="section-title">🐄 دامداری</h2>
+
+  <div class="animal">
+    <h2>🐔</h2>
+    مرغ: <b id="chickens">0</b>
+    <p>🥚 تخم‌مرغ: <b id="eggs">0</b></p>
+  </div>
+
+  <div class="animal">
+    <h2>🐄</h2>
+    گاو: <b id="cows">0</b>
+    <p>🥛 شیر: <b id="milk">0</b></p>
+  </div>
+
+  <div class="animal">
+    <h2>🌳</h2>
+    درخت سیب: <b id="trees">0</b>
+    <p>🍎 سیب: <b id="apples">0</b></p>
+  </div>
+
+  <p>تولید محصولات دامداری و درختان به صورت خودکار انجام می‌شود.</p>
+</div>
+
+<div class="panel">
+  <h2 class="section-title">🏪 فروشگاه</h2>
+
+  <button onclick="buySeeds()">🌱 خرید ۵ بذر (۲۰ سکه)</button>
+  <button onclick="buyAnimal('chicken')">🐔 خرید مرغ (۷۰ سکه)</button>
+  <button onclick="buyAnimal('cow')">🐄 خرید گاو (۱۵۰ سکه)</button>
+  <button onclick="buyTree()">🌳 خرید درخت سیب (۱۰۰ سکه)</button>
+  <button onclick="buyLand()">🚜 خرید زمین (۱۰۰ سکه)</button>
+</div>
+
+<div class="panel">
+  <h2 class="section-title">💰 بازار فروش</h2>
+  <p>🌾 گندم: ۱۵ سکه</p>
+  <p>🥕 هویج: ۲۵ سکه</p>
+  <p>🍅 گوجه: ۳۰ سکه</p>
+  <p>🥚 تخم‌مرغ: ۲۰ سکه</p>
+  <p>🥛 شیر: ۴۰ سکه</p>
+  <p>🍎 سیب: ۳۵ سکه</p>
+
+  <button onclick="sellAll()">💰 فروش همه محصولات</button>
+</div>
+
+<footer>
+  🌻 مزرعه بزرگ من | بازی کشاورزی 🌻
+</footer>
+
+<script>
+
+// اطلاعات بازی
+
+let money = 300;
+let seeds = 10;
+
+let inventory = {
+  wheat:0,
+  carrot:0,
+  tomato:0,
+  eggs:0,
+  milk:0,
+  apples:0
+};
+
+let animals = {
+  chickens:0,
+  cows:0,
+  trees:0
+};
+
+let lastProduction = Date.now();
+
+let action = "";
+let selectedCrop = "wheat";
+
+let plots = Array.from({length:12},()=>({
+  state:"empty",
+  crop:"",
+  time:0
+}));
+
+const crops = {
+  wheat:{emoji:"🌾",time:10000},
+  carrot:{emoji:"🥕",time:15000},
+  tomato:{emoji:"🍅",time:20000}
+};
+
+const prices = {
+  wheat:15,
+  carrot:25,
+  tomato:30,
+  eggs:20,
+  milk:40,
+  apples:35
+};
+
+// ذخیره بازی
+
+function save() {
+  localStorage.setItem("bigFarmSave",JSON.stringify({
+    money,seeds,inventory,animals,
+    lastProduction,plots
+  }));
+}
+
+// بارگذاری بازی
+
+function load() {
+  try {
+    const data = JSON.parse(
+      localStorage.getItem("bigFarmSave")
+    );
+
+    if(!data) return;
+
+    if(!Array.isArray(data.plots) ||
+       !data.inventory ||
+       !data.animals) return;
+
+    money = data.money;
+    seeds = data.seeds;
+    inventory = {...inventory,...data.inventory};
+    animals = {...animals,...data.animals};
+    lastProduction = data.lastProduction || Date.now();
+
+    if(data.plots.every(p =>
+      p && ["empty","planted","watered","ready"].includes(p.state)
+    )) {
+      plots = data.plots;
+    }
+  } catch(e) {
+    console.log("Save could not be loaded");
+  }
+}
+
+// انتخاب محصول
+
+function chooseCrop(crop) {
+  selectedCrop = crop;
+  message("محصول انتخاب شد: "+crops[crop].emoji);
+}
+
+// انتخاب ابزار
+
+function selectAction(a) {
+  action = a;
+
+  const names = {
+    plant:"کاشت",
+    water:"آبیاری",
+    harvest:"برداشت"
+  };
+
+  message("ابزار "+names[a]+" انتخاب شد!");
+}
+
+// کلیک روی زمین
+
+function clickPlot(i) {
+
+  let p = plots[i];
+
+  if(action==="plant") {
+
+    if(p.state!=="empty")
+      return message("این زمین خالی نیست!");
+
+    if(seeds<1)
+      return message("بذر کافی نداری!");
+
+    seeds--;
+
+    p.state="planted";
+    p.crop=selectedCrop;
+    p.time=0;
+
+    message("محصول کاشته شد! 🌱");
+  }
+
+  else if(action==="water") {
+
+    if(p.state!=="planted")
+      return message("اول باید محصول بکاری!");
+
+    p.state="watered";
+    p.time=Date.now();
+
+    message("زمین آبیاری شد! 💧");
+  }
+
+  else if(action==="harvest") {
+
+    if(p.state!=="ready")
+      return message("محصول هنوز آماده نیست!");
+
+    inventory[p.crop]++;
+
+    message("محصول برداشت شد! 🎉");
+
+    p.state="empty";
+    p.crop="";
+    p.time=0;
+  }
+
+  else {
+    return message("اول یک ابزار انتخاب کن!");
+  }
+
+  update();
+}
+
+// خرید بذر
+
+function buySeeds() {
+
+  if(money<20)
+    return message("پول کافی نداری!");
+
+  money-=20;
+  seeds+=5;
+
+  message("۵ بذر خریدی! 🌱");
+  update();
+}
+
+// خرید حیوان
+
+function buyAnimal(type) {
+
+  if(type==="chicken") {
+
+    if(money<70)
+      return message("پول کافی نداری!");
+
+    money-=70;
+    animals.chickens++;
+
+  } else {
+
+    if(money<150)
+      return message("پول کافی نداری!");
+
+    money-=150;
+    animals.cows++;
+  }
+
+  message("حیوان جدید خریدی! 🐄");
+  update();
+}
+
+// خرید درخت
+
+function buyTree() {
+
+  if(money<100)
+    return message("پول کافی نداری!");
+
+  money-=100;
+  animals.trees++;
+
+  message("یک درخت سیب خریدی! 🌳");
+  update();
+}
+
+// خرید زمین
+
+function buyLand() {
+
+  if(money<100)
+    return message("پول کافی نداری!");
+
+  money-=100;
+
+  plots.push({
+    state:"empty",
+    crop:"",
+    time:0
+  });
+
+  message("زمین جدید خریدی! 🚜");
+  update();
+}
+
+// فروش همه محصولات
+
+function sellAll() {
+
+  let total=0;
+
+  for(let item in inventory) {
+    total+=inventory[item]*prices[item];
+    inventory[item]=0;
+  }
+
+  if(total===0)
+    return message("محصولی برای فروش نداری!");
+
+  money+=total;
+
+  message("همه محصولات فروخته شد! "+total+" سکه گرفتی. 💰");
+
+  update();
+}
+
+// تولید خودکار محصولات
+
+function produce() {
+
+  const now=Date.now();
+  const cycles=Math.floor((now-lastProduction)/30000);
+
+  if(cycles<=0) return;
+
+  inventory.eggs+=animals.chickens*cycles;
+  inventory.milk+=animals.cows*cycles;
+
+  const appleCycles=Math.floor((now-lastProduction)/45000);
+
+  if(appleCycles>0) {
+    inventory.apples+=animals.trees*appleCycles;
+  }
+
+  // زمان آخرین تولید سیب و محصولات دیگر
+  // برای جلوگیری از محاسبه دوباره، چرخه‌ها جدا هستند.
+
+  if(!window.productionData) {
+    window.productionData={
+      animal: now-( (now-lastProduction)%30000 ),
+      tree: now-( (now-lastProduction)%45000 )
+    };
+  }
+
+  window.productionData.animal+=cycles*30000;
+  window.productionData.tree+=appleCycles*45000;
+
+  lastProduction=now;
+  update();
+}
+
+// رشد محصولات
+
+function grow() {
+
+  let changed=false;
+
+  plots.forEach(p=>{
+
+    if(
+      p.state==="watered" &&
+      Date.now()-p.time>=crops[p.crop].time
+    ) {
+      p.state="ready";
+      changed=true;
+    }
+
+  });
+
+  if(changed) update();
+}
+
+// پیام
+
+function message(text) {
+  document.getElementById("message").textContent=text;
+}
+
+// بروزرسانی صفحه
+
+function update() {
+
+  document.getElementById("money").textContent=money;
+  document.getElementById("seeds").textContent=seeds;
+
+  for(let item of ["wheat","carrot","tomato"]) {
+    document.getElementById(item).textContent=inventory[item];
+  }
+
+  document.getElementById("eggs").textContent=inventory.eggs;
+  document.getElementById("milk").textContent=inventory.milk;
+  document.getElementById("apples").textContent=inventory.apples;
+
+  document.getElementById("chickens").textContent=animals.chickens;
+  document.getElementById("cows").textContent=animals.cows;
+  document.getElementById("trees").textContent=animals.trees;
+
+  const farm=document.getElementById("farm");
+  farm.innerHTML="";
+
+  plots.forEach((p,i)=>{
+
+    const btn=document.createElement("button");
+    btn.className="plot";
+
+    if(p.state==="empty")
+      btn.textContent="🟫";
+
+    if(p.state==="planted")
+      btn.textContent="🌱";
+
+    if(p.state==="watered")
+      btn.textContent="💧";
+
+    if(p.state==="ready")
+      btn.textContent=crops[p.crop].emoji;
+
+    btn.onclick=()=>clickPlot(i);
+
+    farm.appendChild(btn);
+  });
+
+  save();
+}
+
+// شروع بازی
+
+load();
+
+// تولید محصولات از زمان ذخیره‌شده
+window.productionData = {
+  animal: Date.now(),
+  tree: Date.now()
+};
+
+update();
+
+setInterval(grow,1000);
+setInterval(produce,1000);
+
+</script>
+
+</body>
+</html>
